@@ -10,29 +10,20 @@
       rel="stylesheet"
     />
     <title>Belajar Tailwind</title>
-    <style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      /* Wajib di Tailwind v4 agar class .dark pada <html> mengaktifkan variant dark: */
+      @custom-variant dark (&:where(.dark, .dark *));
+
       /* Pakai tanda '+' karena label adalah sibling langsung setelah #toggle */
       #toggle:checked + label div.toggle-circle {
-        transform: translateX(
-          0.75rem
-        ); /* Sama dengan translate-x-3, lebih aman dari masalah build @apply */
+        transform: translateX(0.75rem);
       }
     </style>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <!-- <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              inter: ["Inter", "sans-serif"],
-              "jetbrains-mono": ["JetBrains Mono", "monospace"],
-            },
-          },
-        },
-      };
-    </script> -->
   </head>
-  <body class="dark:bg-slate-800 dark:text-slate-200">
+  <body
+    class="bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300"
+  >
     <h1 class="text-6xl font-bold text-center my-10">
       Mari Belajar
       <span
@@ -40,31 +31,35 @@
         >TailwindCSS</span
       >
     </h1>
+
     <section
-      class="mb-10 bg-gradient-to-tr from-cyan-200 via-purple-400 to-pink-600"
+      class="mb-10 bg-gradient-to-tr from-cyan-200 via-purple-400 to-pink-600 dark:from-cyan-950 dark:via-purple-950 dark:to-pink-950"
     >
       <h2 class="text-3xl text-center">Spacing</h2>
       <div class="m-12">Margin</div>
       <div class="py-8">Padding</div>
     </section>
 
-    <section class="mb-10 bg-cyan-500">
+    <section class="mb-10 bg-cyan-500 dark:bg-cyan-900">
       <h2 class="text-3xl text-center">Sizing</h2>
-      <div class="w-32 bg-purple-600">Kotak 1</div>
-      <!-- <div class="max-w-xs min-h-screen">Kotak 2</div> -->
+      <div class="w-32 bg-purple-600 dark:bg-purple-900">Kotak 1</div>
     </section>
 
-    <section class="mb-4 font-inter max-w-2xl m-auto">
+    <section class="mb-4 font-inter max-w-2xl m-auto px-4">
       <h2 class="mb-2 text-4xl font-bold">
-        Belajara Mengenai Typography pada Tailwind CSS
+        Belajar Mengenai Typography pada Tailwind CSS
       </h2>
-      <div class="mb-4 text-lg text-gray-500">
-        By <a href="#" class="text-gray-700 font-semibold">Sandhika Galih</a>, 5
-        Desember 2026
+      <div class="mb-4 text-lg text-gray-500 dark:text-slate-400">
+        By
+        <a href="#" class="text-gray-700 dark:text-slate-200 font-semibold"
+          >Sandhika Galih</a
+        >, 5 Desember 2026
       </div>
       <p class="mb-4">
         Lorem ipsum dolor sit amet,
-        <a href="#" class="underline font-semibold text-blue-600"
+        <a
+          href="#"
+          class="underline font-semibold text-blue-600 dark:text-sky-400"
           >consectetur</a
         >
         adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore
@@ -83,10 +78,10 @@
     </section>
 
     <div
-      class="max-w-xl h-96 bg-slate-300 mx-auto mt-10.5 bg-cover bg-center overflow-y-scroll shadow-2xl rounded-4xl shadow-pink-500"
+      class="max-w-xl h-96 bg-slate-300 dark:bg-slate-800 mx-auto mt-10.5 bg-cover bg-center overflow-y-scroll shadow-2xl rounded-4xl shadow-pink-500"
       style="background-image: url(/belajar-tailwind-css/img/Crater.png)"
     >
-      <p class="p-5 text-2xl">
+      <p class="p-5 text-2xl bg-slate-900/40 text-white">
         Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi porro
         eligendi, quam aliquam neque quis expedita ab quia magni tempora tenetur
         alias hic? Magnam veritatis ab optio nesciunt unde culpa laudantium
@@ -113,47 +108,49 @@
     </div>
 
     <div
-      class="mt-32 max-w-xl mx-auto h-96 bg-slate-400 bg-contain overflow-hidden bg-no-repeat bg-center shadow-lg rounded-4xl shadow-pink-500 opacity-90 overf;ow-hidden flex"
+      class="mt-32 max-w-xl mx-auto h-96 bg-slate-400 dark:bg-slate-800 bg-contain overflow-hidden bg-no-repeat bg-center shadow-lg rounded-4xl shadow-pink-500 opacity-90 flex"
       style="
         background-image: url(/belajar-tailwind-css/img/billy-huynh-W8KTS-mhFUE-unsplash.jpg);
       "
     >
       <div
-        class="w-50 h-50 bg-white/30 m-auto backdrop-blur-sm rounded-full"
+        class="w-50 h-50 bg-white/30 dark:bg-slate-950/40 m-auto backdrop-blur-sm rounded-full"
       ></div>
     </div>
 
-    <hr class="my-20" />
+    <hr class="my-20 border-slate-300 dark:border-slate-700" />
 
-    <div class="flex justify-center">
-      <span class="text-sm text-slate-500 mr-2">Light</span>
+    <div class="flex items-center justify-center">
+      <span class="text-sm text-slate-500 dark:text-slate-400 mr-2">Light</span>
       <input type="checkbox" id="toggle" class="hidden" />
       <label for="toggle">
         <div
-          class="w-9 h-5 bg-slate-500 rounded-full flex items-center p-1 cursor-pointer"
+          class="w-9 h-5 bg-slate-500 dark:bg-sky-600 rounded-full flex items-center p-1 cursor-pointer transition-colors duration-300"
         >
           <div
             class="w-4 h-4 bg-white rounded-full toggle-circle transition-transform duration-300 ease-in-out"
           ></div>
         </div>
       </label>
-      <span class="text-sm text-slate-500 ml-2">Dark</span>
+      <span class="text-sm text-slate-500 dark:text-slate-400 ml-2">Dark</span>
     </div>
 
     <button
-      class="my-10 bg-sky-500 px-5 py-2 rounded-full text-white font-semibold font-inter block mx-auto hover:bg-sky-600 active:bg-sky-700 focus:ring-sky-300"
+      class="my-10 bg-sky-500 px-5 py-2 rounded-full text-white font-semibold font-inter block mx-auto hover:bg-sky-600 active:bg-sky-700 focus:ring-2 focus:ring-sky-300"
     >
       Simpan
     </button>
 
     <div
-      class="max-w-lg my-10 border border-slate-200 rounded-xl mx-auto p-5 shadow-md font-inter hover:bg-sky-500 group font-serif"
+      class="max-w-lg my-10 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-xl mx-auto p-5 shadow-md hover:bg-sky-500 dark:hover:bg-sky-600 group font-serif transition-colors"
     >
-      <h5 class="font-bold text-slate-700 text-lg mb-3 group-hover:text-white">
+      <h5
+        class="font-bold text-slate-700 dark:text-slate-100 text-lg mb-3 group-hover:text-white"
+      >
         My Card
       </h5>
       <p
-        class="text-slate-600 group-hover:text-white selection:bg-lime-300 selection:text-slate-900 first-line:uppercase first-line:-tracking-widest first-letter:text-7xl first-letter:float-left first-letter:mr-3"
+        class="text-slate-600 dark:text-slate-300 group-hover:text-white selection:bg-lime-300 selection:text-slate-900 first-line:uppercase first-line:-tracking-widest first-letter:text-7xl first-letter:float-left first-letter:mr-3"
       >
         Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dolores
         temporibus omnis libero maxime officiis inventore eum cumque placeat
@@ -163,21 +160,23 @@
     </div>
 
     <div
-      class="max-w-lg border border-slate-200 rounded-xl mx-auto shadow-md font-serif p-5"
+      class="max-w-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-xl mx-auto shadow-md font-serif p-5"
     >
       <form action="">
         <label for="email">
           <span
-            class="block mb-1 text-slate-700 font-semibold after:content-['*'] after:text-pink-500 after:ml-0.5"
+            class="block mb-1 text-slate-700 dark:text-slate-200 font-semibold after:content-['*'] after:text-pink-500 after:ml-0.5"
             >Email</span
           >
           <input
             type="email"
             id="email"
             placeholder="masukkan email.."
-            class="border border-slate-300 rounded-lg px-3 py-2 w-full block text-sm placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-sky-500 invalid:text-pink-700 invalid:focus:ring-pink-700 invalid:focus:border-pink-700 peer"
+            class="border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 rounded-lg px-3 py-2 w-full block text-sm placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-sky-500 invalid:text-pink-700 invalid:focus:ring-pink-700 invalid:focus:border-pink-700 peer"
           />
-          <p class="text-sm m-1 text-pink-700 invisible peer-invalid:visible">
+          <p
+            class="text-sm m-1 text-pink-700 dark:text-pink-400 invisible peer-invalid:visible"
+          >
             Email tidak valid
           </p>
         </label>
@@ -187,11 +186,20 @@
 
     <script>
       const toggle = document.getElementById("toggle");
+      const savedTheme = localStorage.getItem("theme");
+
+      if (savedTheme === "dark") {
+        document.documentElement.classList.add("dark");
+        toggle.checked = true;
+      }
+
       toggle.addEventListener("change", function () {
         if (this.checked) {
           document.documentElement.classList.add("dark");
+          localStorage.setItem("theme", "dark");
         } else {
           document.documentElement.classList.remove("dark");
+          localStorage.setItem("theme", "light");
         }
       });
     </script>
