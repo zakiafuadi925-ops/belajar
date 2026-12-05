@@ -3,10 +3,80 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Coba Tailwind</title>
-    <link href="./css/input.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Belajar Tailwind</title>
+    <!-- <style>
+      * {
+        border: 1px solid red;
+      }
+    </style> -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              inter: ["Inter", "sans-serif"],
+              "jetbrains-mono": ["JetBrains Mono", "monospace"],
+            },
+          },
+        },
+      };
+    </script>
   </head>
   <body>
-    <h1 class="text-3xl font-bold">Hello world!</h1>
+    <h1 class="text-6xl font-bold text-center my-10">
+      Mari Belajar
+      <span
+        class="bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent"
+        >TailwindCSS</span
+      >
+    </h1>
+    <section
+      class="mb-10 bg-gradient-to-tr from-cyan-200 via-purple-400 to-pink-600"
+    >
+      <h2 class="text-3xl text-center">Spacing</h2>
+      <div class="m-12">Margin</div>
+      <div class="py-8">Padding</div>
+    </section>
+
+    <section class="mb-10 bg-cyan-500">
+      <h2 class="text-3xl text-center">Sizing</h2>
+      <div class="w-32 bg-purple-600">Kotak 1</div>
+      <!-- <div class="max-w-xs min-h-screen">Kotak 2</div> -->
+    </section>
+
+    <section class="mb-96 font-inter max-w-2xl m-auto">
+      <h2 class="mb-2 text-4xl font-bold">
+        Belajara Mengenai Typography pada Tailwind CSS
+      </h2>
+      <div class="mb-4 text-lg text-gray-500">
+        By <a href="#" class="text-gray-700 font-semibold">Sandhika Galih</a>, 5
+        Desember 2026
+      </div>
+      <p class="mb-4">
+        Lorem ipsum dolor sit amet,
+        <a href="#" class="underline font-semibold text-blue-600"
+          >consectetur</a
+        >
+        adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore
+        magna aliqua.
+      </p>
+      <blockquote class="mb-4 italic font-thin text-xl">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+        tempor incididunt ut labore et dolore magna aliqua.
+      </blockquote>
+      <p class="mb-4">
+        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Vitae dicta,
+        rem provident sit laudantium obcaecati, exercitationem, reiciendis
+        cumque perferendis aspernatur quasi placeat dolor tenetur voluptate
+        quisquam! Provident ipsam tempora cum?
+      </p>
+    </section>
   </body>
 </html>
