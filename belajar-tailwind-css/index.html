@@ -10,13 +10,16 @@
       rel="stylesheet"
     />
     <title>Belajar Tailwind</title>
-    <!-- <style>
-      * {
-        border: 1px solid red;
+    <style>
+      /* Pakai tanda '+' karena label adalah sibling langsung setelah #toggle */
+      #toggle:checked + label div.toggle-circle {
+        transform: translateX(
+          0.75rem
+        ); /* Sama dengan translate-x-3, lebih aman dari masalah build @apply */
       }
-    </style> -->
+    </style>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <script>
+    <!-- <script>
       tailwind.config = {
         theme: {
           extend: {
@@ -27,9 +30,9 @@
           },
         },
       };
-    </script>
+    </script> -->
   </head>
-  <body>
+  <body class="dark:bg-slate-800 dark:text-slate-200">
     <h1 class="text-6xl font-bold text-center my-10">
       Mari Belajar
       <span
@@ -115,10 +118,82 @@
         background-image: url(/belajar-tailwind-css/img/billy-huynh-W8KTS-mhFUE-unsplash.jpg);
       "
     >
-    <div class="w-[200px] h-[200px] bg-white/30 m-auto backdrop-blur-sm rounded-full"
-    
+      <div
+        class="w-50 h-50 bg-white/30 m-auto backdrop-blur-sm rounded-full"
+      ></div>
     </div>
 
+    <hr class="my-20" />
+
+    <div class="flex justify-center">
+      <span class="text-sm text-slate-500 mr-2">Light</span>
+      <input type="checkbox" id="toggle" class="hidden" />
+      <label for="toggle">
+        <div
+          class="w-9 h-5 bg-slate-500 rounded-full flex items-center p-1 cursor-pointer"
+        >
+          <div
+            class="w-4 h-4 bg-white rounded-full toggle-circle transition-transform duration-300 ease-in-out"
+          ></div>
+        </div>
+      </label>
+      <span class="text-sm text-slate-500 ml-2">Dark</span>
+    </div>
+
+    <button
+      class="my-10 bg-sky-500 px-5 py-2 rounded-full text-white font-semibold font-inter block mx-auto hover:bg-sky-600 active:bg-sky-700 focus:ring-sky-300"
+    >
+      Simpan
+    </button>
+
+    <div
+      class="max-w-lg my-10 border border-slate-200 rounded-xl mx-auto p-5 shadow-md font-inter hover:bg-sky-500 group font-serif"
+    >
+      <h5 class="font-bold text-slate-700 text-lg mb-3 group-hover:text-white">
+        My Card
+      </h5>
+      <p
+        class="text-slate-600 group-hover:text-white selection:bg-lime-300 selection:text-slate-900 first-line:uppercase first-line:-tracking-widest first-letter:text-7xl first-letter:float-left first-letter:mr-3"
+      >
+        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dolores
+        temporibus omnis libero maxime officiis inventore eum cumque placeat
+        repudiandae debitis facere facilis expedita, ullam deserunt quis laborum
+        vitae. Possimus, eaque.
+      </p>
+    </div>
+
+    <div
+      class="max-w-lg border border-slate-200 rounded-xl mx-auto shadow-md font-serif p-5"
+    >
+      <form action="">
+        <label for="email">
+          <span
+            class="block mb-1 text-slate-700 font-semibold after:content-['*'] after:text-pink-500 after:ml-0.5"
+            >Email</span
+          >
+          <input
+            type="email"
+            id="email"
+            placeholder="masukkan email.."
+            class="border border-slate-300 rounded-lg px-3 py-2 w-full block text-sm placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-sky-500 invalid:text-pink-700 invalid:focus:ring-pink-700 invalid:focus:border-pink-700 peer"
+          />
+          <p class="text-sm m-1 text-pink-700 invisible peer-invalid:visible">
+            Email tidak valid
+          </p>
+        </label>
+      </form>
+    </div>
     <div class="mb-96"></div>
+
+    <script>
+      const toggle = document.getElementById("toggle");
+      toggle.addEventListener("change", function () {
+        if (this.checked) {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+      });
+    </script>
   </body>
 </html>
