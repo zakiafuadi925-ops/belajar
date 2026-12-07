@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,6 +18,28 @@
       /* Pakai tanda '+' karena label adalah sibling langsung setelah #toggle */
       #toggle:checked + label div.toggle-circle {
         transform: translateX(0.75rem);
+      }
+      @theme {
+        --animate-wiggle: wiggle 1s ease-in-out infinite;
+        --animate-goyang: goyang 1s ease-in-out infinite;
+        @keyframes wiggle {
+          0%,
+          100% {
+            transform: rotate(-3deg);
+          }
+          50% {
+            transform: rotate(3deg);
+          }
+        }
+        @keyframes goyang {
+          0%,
+          100% {
+            transform: rotate(-3deg);
+          }
+          50% {
+            transform: rotate(3deg);
+          }
+        }
       }
     </style>
   </head>
@@ -193,6 +215,76 @@
       <div
         class="w-full h-full bg-sky-500 rounded-lg shadow-lg group-hover:rotate-180 origin-top-left transition duration-1000 ease-in-out"
       ></div>
+    </div>
+
+    <div
+      class="mt-20 w-40 h-40 bg-pink-500 mx-auto rounded-lg shadow-lg animate-goyang"
+    ></div>
+
+    <hr class="my-20 border-t-4" />
+
+    <div class="container mx-auto bg-cyan-500 px-8 rounded-lg shadow-lg">
+      <div class="border rounded-lg shadow-lg p-10 bg-pink-500 relative">
+        <div
+          class="w-10 h-10 bg-pink-400 rounded-full flex fixed right-5 bottom-5"
+        >
+          <a href="#" class="text m-auto">🔝</a>
+        </div>
+        <img
+          src="img/Crater.png"
+          alt="Gunung"
+          width="150"
+          class="float-left mr-3"
+        />
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempora, eum
+          similique facilis placeat animi perferendis. Vitae minus cum dolores
+          iusto doloribus? Porro minima, sit rem quasi, eos ullam numquam
+          reprehenderit enim tempora minus quam consectetur nemo maxime
+          laboriosam, animi cupiditate accusantium. Distinctio cumque sint
+          doloribus delectus dolores blanditiis repellat iste.
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="border rounded-lg shadow-lg p-10 bg-pink-500 container mx-auto mt-20 columns-3"
+    >
+      <img src="https://picsum.photos/600/400" alt="Image" class="mb-4" />
+      <img src="https://picsum.photos/600/400" alt="Image" class="mb-4" />
+      <img src="https://picsum.photos/600/400" alt="Image" class="mb-4" />
+      <img src="https://picsum.photos/600/400" alt="Image" class="mb-4" />
+      <img src="https://picsum.photos/600/400" alt="Image" class="mb-4" />
+      <img src="https://picsum.photos/600/400" alt="Image" class="mb-4" />
+    </div>
+
+    <hr class="my-24 border-t-4" />
+
+    <div class="container px-6 font-monospace max-w-md mx-auto">
+      <h3 class="text-4xl font-bold text-slate-800">
+        San<span class="text-pink-500">dhika</span> Galih
+      </h3>
+      <img
+        src="https://picsum.photos/600/400"
+        alt="Image"
+        class="mt-4 rounded-xl shadow-xl"
+      />
+      <h2 class="mt-6 text-2xl font-semibold text-slate-800">
+        Mari Belajar Programming Bersama WPU
+      </h2>
+      <p class="'mt-2 text-shadow-slate-600">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. In perspiciatis
+        vero maiores aspernatur illum quidem veritatis a! Facilis delectus fuga
+        odio vitae harum unde eligendi sunt, nam ipsum? Earum, vitae nisi quia
+        totam molestias necessitatibus nihil similique quidem eligendi ut?
+      </p>
+      <div class="mt-4">
+        <a
+          href="#"
+          class="inline-block px-5 py-3 bg-red-600 text-white rounded-lg shadow-lg uppercase font-semibold tracking-wider text-sm"
+          >Subscribe Channel Youtube</a
+        >
+      </div>
     </div>
 
     <div class="mb-96"></div>
